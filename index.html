@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mai Kato | 動画・SNS・イベントプロデュース｜フリーランス</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: 'HanaTotyoutyo';
+      src: url('hanatotyoutyo.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:       #1A365D;
+      --navy-mid:   #2A4A7F;
+      --navy-pale:  #EBF0F8;
+      --gold:       #D69E2E;
+      --gold-mid:   #B7860F;
+      --gold-pale:  #FEF9EC;
+      --bg:         #F7FAFC;
+      --white:      #FFFFFF;
+      --text:       #1A202C;
+      --gray:       #718096;
+      --gray-light: #EDF2F7;
+      --border:     #E2E8F0;
+      --shadow:     0 4px 24px rgba(26,54,93,0.08);
+      --radius:     16px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    h1, h2, h3, .nav-logo, .hero-title, .section-title,
+    .contact-title, .works-client, .tl-title, .service-name {
+      font-family: 'HanaTotyoutyo', 'Noto Sans JP', sans-serif;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(247,250,252,0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-logo { font-size: 1.1rem; color: var(--gold); font-weight: 900; letter-spacing: 0.05em; }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-size: 0.82rem;
+      color: var(--gray); font-weight: 400; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold); color: var(--navy) !important;
+      padding: 0.4rem 1.1rem; border-radius: 20px; font-weight: 700 !important;
+    }
+    .nav-cta:hover { background: var(--gold-mid); color: white !important; }
+
+    /* ── HERO ── */
+    #hero {
+      padding: 7rem 2rem 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      min-height: 90vh;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--navy-pale);
+      color: var(--navy);
+      font-size: 0.78rem;
+      padding: 0.35rem 1rem;
+      border-radius: 20px;
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+    }
+    .hero-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+      line-height: 1.4;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+    }
+    .hero-title .highlight {
+      color: var(--gold);
+      position: relative;
+    }
+    .hero-title .highlight::after {
+      content: '';
+      position: absolute;
+      bottom: 2px; left: 0; right: 0;
+      height: 4px;
+      background: var(--gold-pale);
+      border-radius: 2px;
+      z-index: -1;
+    }
+    .hero-sub { color: var(--gray); font-size: 0.92rem; line-height: 2; margin-bottom: 2rem; }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.5rem; }
+    .hero-tag {
+      background: var(--white);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.78rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold); color: var(--navy);
+      padding: 0.85rem 2rem; border-radius: 30px;
+      text-decoration: none; font-size: 0.9rem; font-weight: 700;
+      transition: transform 0.2s, background 0.2s; display: inline-block;
+    }
+    .btn-primary:hover { background: var(--gold-mid); color: white; transform: translateY(-2px); }
+    .btn-secondary {
+      background: transparent; color: var(--navy);
+      border: 1.5px solid var(--navy);
+      padding: 0.85rem 2rem; border-radius: 30px;
+      text-decoration: none; font-size: 0.9rem; font-weight: 700;
+      transition: background 0.2s, color 0.2s; display: inline-block;
+    }
+    .btn-secondary:hover { background: var(--navy); color: white; }
+
+    .hero-photo-wrap { position: relative; }
+    .hero-photo {
+      width: 100%;
+      aspect-ratio: 3/4;
+      border-radius: 40% 60% 60% 40% / 40% 40% 60% 60%;
+      overflow: hidden;
+      background: var(--gold-pale);
+    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-bubble {
+      position: absolute;
+      background: white;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 0.8rem 1.2rem;
+      font-size: 0.78rem;
+    }
+    .hero-bubble-1 { top: 10%; left: -20px; }
+    .hero-bubble-2 { bottom: 15%; right: -10px; }
+    .bubble-main {
+      font-family: 'HanaTotyoutyo', 'Noto Sans JP', sans-serif;
+      font-size: 1rem;
+      color: var(--navy);
+      font-weight: 900;
+      display: block;
+      line-height: 1.3;
+    }
+    .bubble-label { color: var(--gray); font-size: 0.72rem; }
+
+    /* ── PAIN ── */
+    #pain { background: var(--gold); padding: 5rem 2rem; }
+    .pain-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+    .pain-title { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 900; color: var(--navy); margin-bottom: 0.5rem; font-family: 'HanaTotyoutyo', 'Noto Sans JP', sans-serif; }
+    .pain-sub { color: rgba(26,54,93,0.75); font-size: 0.88rem; margin-bottom: 3rem; }
+    .pain-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+    .pain-card {
+      background: rgba(255,255,255,0.35);
+      border: 1px solid rgba(255,255,255,0.5);
+      border-radius: 14px; padding: 1.3rem; text-align: left; color: var(--navy);
+    }
+    .pain-icon { font-size: 1.5rem; margin-bottom: 0.6rem; display: block; }
+    .pain-text { font-size: 0.85rem; line-height: 1.7; }
+    .pain-arrow { margin: 2.5rem auto 0; text-align: center; }
+    .pain-arrow p { color: var(--navy); font-size: 1rem; margin-bottom: 0.5rem; font-weight: 700; }
+    .pain-arrow-icon { font-size: 2rem; color: var(--navy); }
+
+    /* ── SERVICES ── */
+    #services { padding: 6rem 2rem; max-width: 1100px; margin: 0 auto; }
+    .section-badge {
+      display: inline-block;
+      background: var(--gold-pale); color: var(--gold-mid);
+      font-size: 0.75rem; padding: 0.3rem 0.9rem;
+      border-radius: 20px; margin-bottom: 0.8rem; font-weight: 700;
+    }
+    .section-title { font-size: clamp(1.5rem, 3.5vw, 2.2rem); font-weight: 900; margin-bottom: 0.5rem; line-height: 1.4; }
+    .section-desc { color: var(--gray); font-size: 0.9rem; max-width: 500px; margin-bottom: 3rem; line-height: 1.9; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+    .service-card {
+      background: white; border-radius: var(--radius);
+      padding: 2rem; box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(26,54,93,0.12); }
+    .service-icon-wrap {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: var(--gold-pale);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 1.1rem;
+    }
+    .service-card.navy .service-icon-wrap { background: var(--navy-pale); }
+    .service-card.navy { border-top: 3px solid var(--navy); }
+    .service-name { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .service-desc-text { font-size: 0.82rem; color: var(--gray); line-height: 1.8; }
+    .service-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+    .stag { background: var(--gray-light); color: var(--gray); font-size: 0.72rem; padding: 0.2rem 0.6rem; border-radius: 10px; }
+
+    /* ── WORKS ── */
+    #works { background: var(--gray-light); padding: 6rem 2rem; }
+    .works-inner { max-width: 1100px; margin: 0 auto; }
+    .works-featured {
+      background: white; border-radius: var(--radius);
+      overflow: hidden; display: grid; grid-template-columns: 1fr 1fr;
+      box-shadow: var(--shadow); margin-bottom: 2rem;
+    }
+    .works-featured-img { aspect-ratio: 4/3; background: var(--navy-pale); overflow: hidden; }
+    .works-featured-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
+    .works-featured-content { padding: 2.5rem; display: flex; flex-direction: column; justify-content: center; }
+    .works-cat {
+      display: inline-block; background: var(--gold-pale); color: var(--gold-mid);
+      font-size: 0.72rem; padding: 0.25rem 0.7rem;
+      border-radius: 10px; margin-bottom: 1rem; font-weight: 700;
+    }
+    .works-cat.navy { background: var(--navy-pale); color: var(--navy); }
+    .works-client { font-size: 1.3rem; font-weight: 900; margin-bottom: 0.3rem; }
+    .works-industry { font-size: 0.8rem; color: var(--gray); margin-bottom: 1.3rem; }
+    .works-metrics { display: flex; gap: 1.5rem; margin-bottom: 1.3rem; flex-wrap: wrap; }
+    .metric { display: flex; flex-direction: column; }
+    .metric-val { font-family: 'HanaTotyoutyo', sans-serif; font-size: 1.8rem; color: var(--gold); line-height: 1; font-weight: 900; }
+    .metric-lbl { font-size: 0.72rem; color: var(--gray); }
+    .works-desc { font-size: 0.83rem; color: var(--gray); line-height: 1.8; margin-bottom: 1rem; }
+    .works-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; }
+    .work-card { background: white; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: transform 0.25s; }
+    .work-card:hover { transform: translateY(-3px); }
+    .work-thumb {
+      aspect-ratio: 16/9; background: var(--gold-pale);
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .work-thumb.navy-bg { background: var(--navy-pale); }
+    .work-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    a.work-thumb { text-decoration: none; cursor: pointer; }
+    a.work-thumb:hover .work-play { background: var(--gold); color: var(--navy); transform: scale(1.1); transition: all 0.2s; }
+    .work-play {
+      position: relative; z-index: 1;
+      width: 44px; height: 44px;
+      background: rgba(255,255,255,0.85);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: var(--text);
+    }
+    .work-thumb-label {
+      position: absolute; top: 0.6rem; left: 0.6rem; z-index: 1;
+      font-size: 0.68rem; background: white; color: var(--navy);
+      padding: 0.2rem 0.6rem; border-radius: 10px; font-weight: 700;
+    }
+    .work-info { padding: 1.2rem; }
+    .work-client { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .work-detail { font-size: 0.78rem; color: var(--gray); line-height: 1.7; }
+    .sns-sub { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; margin-top: 1.2rem; }
+    .sns-sub-item { background: white; border-radius: 12px; padding: 1rem; text-align: center; font-size: 0.78rem; color: var(--gray); box-shadow: var(--shadow); }
+    .sns-sub-item .ico { font-size: 1.3rem; display: block; margin-bottom: 0.3rem; }
+    .works-section-label { font-size: 0.78rem; color: var(--gray); letter-spacing: 0.1em; font-weight: 700; text-transform: uppercase; margin-bottom: 1rem; }
+
+    /* ── CAREER ── */
+    #career { padding: 6rem 2rem; max-width: 900px; margin: 0 auto; }
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 0.5rem; bottom: 0.5rem;
+      width: 2px; background: var(--navy-pale); border-radius: 2px;
+    }
+    .tl-item { position: relative; margin-bottom: 2.5rem; }
+    .tl-item::before {
+      content: ''; position: absolute; left: -2.4rem; top: 0.55rem;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--gold); border: 2px solid white;
+      box-shadow: 0 0 0 2px var(--gold-pale);
+    }
+    .tl-period { font-size: 0.75rem; color: var(--gold-mid); font-weight: 700; margin-bottom: 0.2rem; }
+    .tl-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .tl-desc { font-size: 0.83rem; color: var(--gray); line-height: 1.8; }
+    .tl-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
+    .tl-tag { background: var(--navy-pale); color: var(--navy); font-size: 0.7rem; padding: 0.15rem 0.6rem; border-radius: 10px; font-weight: 700; }
+
+    /* ── ABOUT ── */
+    #about { padding: 6rem 2rem; background: var(--gold-pale); }
+    .about-inner { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 300px 1fr; gap: 3rem; align-items: center; }
+    .about-photo { aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: white; box-shadow: var(--shadow); }
+    .about-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .about-text p { font-size: 0.9rem; color: var(--text); line-height: 2; margin-bottom: 1rem; }
+    .about-text strong { color: var(--navy); font-weight: 700; }
+    .about-props { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 1.5rem; }
+    .prop-item { background: white; border-radius: 10px; padding: 0.8rem 1rem; font-size: 0.8rem; }
+    .prop-label { color: var(--gray); font-size: 0.72rem; margin-bottom: 0.2rem; }
+    .prop-val { font-weight: 700; color: var(--text); }
+
+    /* ── CONTACT ── */
+    #contact { padding: 7rem 2rem; text-align: center; max-width: 700px; margin: 0 auto; }
+    .contact-emoji { font-size: 3rem; margin-bottom: 1rem; display: block; }
+    .contact-title { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 900; margin-bottom: 1rem; line-height: 1.4; }
+    .contact-desc { color: var(--gray); font-size: 0.9rem; line-height: 2; margin-bottom: 2.5rem; }
+    .contact-card { background: white; border-radius: var(--radius); padding: 2rem; box-shadow: var(--shadow); display: inline-block; width: 100%; max-width: 420px; }
+    .contact-mail-label { font-size: 0.75rem; color: var(--gray); margin-bottom: 0.5rem; text-align: left; }
+    .contact-mail {
+      display: block; background: var(--gold); color: var(--navy);
+      text-decoration: none; padding: 1rem 1.5rem; border-radius: 12px;
+      font-size: 0.92rem; font-weight: 700; text-align: center;
+      margin-bottom: 1rem; transition: background 0.2s, transform 0.2s;
+    }
+    .contact-mail:hover { background: var(--gold-mid); color: white; transform: translateY(-2px); }
+    .contact-note { font-size: 0.78rem; color: var(--gray); text-align: center; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--navy); color: rgba(255,255,255,0.6); text-align: center; padding: 2rem; font-size: 0.78rem; }
+    footer span { color: white; }
+
+    /* ── FADE IN ── */
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .fade-in-delay-1 { transition-delay: 0.1s; }
+    .fade-in-delay-2 { transition-delay: 0.2s; }
+    .fade-in-delay-3 { transition-delay: 0.3s; }
+
+    /* ── CAROUSEL ── */
+    .carousel-block { margin-bottom: 2.5rem; background: white; border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow); }
+    .carousel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; }
+    .carousel-title { font-family: 'HanaTotyoutyo', 'Noto Sans JP', sans-serif; font-size: 1rem; font-weight: 700; }
+    .carousel-sub { font-size: 0.78rem; color: var(--gray); margin-top: 0.2rem; }
+    .carousel-controls { display: flex; gap: 0.5rem; }
+    .carousel-btn {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1.5px solid var(--gold); background: white;
+      color: var(--gold); font-size: 1rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s, color 0.2s;
+    }
+    .carousel-btn:hover { background: var(--gold); color: white; }
+    .carousel-wrap { overflow: hidden; border-radius: 10px; }
+    .carousel-track {
+      display: flex;
+      gap: 10px;
+      transition: transform 0.4s ease;
+    }
+    .carousel-track img {
+      flex-shrink: 0;
+      width: calc(25% - 8px);
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .carousel-dots { display: flex; justify-content: center; gap: 6px; margin-top: 1rem; }
+    .carousel-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--border); border: none; cursor: pointer; padding: 0;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .carousel-dot.active { background: var(--gold); transform: scale(1.3); }
+    @media (max-width: 768px) { .carousel-track img { width: calc(50% - 5px); } }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      #hero { grid-template-columns: 1fr; padding-top: 5.5rem; text-align: center; gap: 2rem; }
+      .hero-tags { justify-content: center; }
+      .hero-btns { justify-content: center; }
+      .hero-photo-wrap { order: -1; max-width: 280px; margin: 0 auto; }
+      .works-featured { grid-template-columns: 1fr; }
+      .about-inner { grid-template-columns: 1fr; text-align: center; }
+      .about-photo { max-width: 200px; margin: 0 auto; }
+      .about-props { grid-template-columns: 1fr; }
+      .sns-sub { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Mai Kato</div>
+  <ul class="nav-links">
+    <li><a href="#services">できること</a></li>
+    <li><a href="#works">実績</a></li>
+    <li><a href="#about">について</a></li>
+    <li><a href="#contact" class="nav-cta">お問い合わせ</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text">
+    <span class="hero-badge fade-in">フリーランス｜千葉県</span>
+    <h1 class="hero-title fade-in fade-in-delay-1">
+      「また頼みたい」と<br />
+      言われる<span class="highlight">右腕</span>に。
+    </h1>
+    <p class="hero-sub fade-in fade-in-delay-2">
+      動画制作・SNS運用・イベントプロデュース・広報・人材マネジメント。<br />
+      "なんでも屋"じゃなくて、<strong>なんでもやる人</strong>がここにいます。
+    </p>
+    <div class="hero-tags fade-in fade-in-delay-2">
+      <span class="hero-tag">📹 動画制作</span>
+      <span class="hero-tag">📷 カメラマン</span>
+      <span class="hero-tag">📱 SNS運用</span>
+      <span class="hero-tag">🎪 イベント企画</span>
+      <span class="hero-tag">📣 広報・PR</span>
+      <span class="hero-tag">👥 人材マネジメント</span>
+    </div>
+    <div class="hero-btns fade-in fade-in-delay-3">
+      <a href="#contact" class="btn-primary">まずは相談してみる</a>
+      <a href="#works" class="btn-secondary">実績を見る</a>
+    </div>
+  </div>
+
+  <div class="hero-photo-wrap fade-in fade-in-delay-2">
+    <div class="hero-photo">
+      <img src="images/25-5.jpg" alt="加藤舞" />
+    </div>
+    <div class="hero-bubble hero-bubble-1">
+      <span class="bubble-main" style="color:var(--gold);">熱い女</span>
+      <span class="bubble-label">本気でやります</span>
+    </div>
+    <div class="hero-bubble hero-bubble-2">
+      <span class="bubble-main">プロフリーランス</span>
+      <span class="bubble-label">法人3社と契約中</span>
+    </div>
+  </div>
+</section>
+
+<!-- PAIN POINTS -->
+<section id="pain">
+  <div class="pain-inner">
+    <h2 class="pain-title fade-in">こんなお悩み、ありませんか？</h2>
+    <p class="pain-sub fade-in">「誰に頼めばいいかわからない」をまるごと解決します</p>
+    <div class="pain-grid">
+      <div class="pain-card fade-in">
+        <span class="pain-icon">😰</span>
+        <p class="pain-text">SNSを始めたけど全然フォロワーが増えない…</p>
+      </div>
+      <div class="pain-card fade-in">
+        <span class="pain-icon">🎬</span>
+        <p class="pain-text">採用に使える動画を作りたいけど誰に頼めば？</p>
+      </div>
+      <div class="pain-card fade-in">
+        <span class="pain-icon">🎪</span>
+        <p class="pain-text">イベントをやりたいけど企画から丸投げしたい</p>
+      </div>
+      <div class="pain-card fade-in">
+        <span class="pain-icon">🏃‍♀️</span>
+        <p class="pain-text">社長一人じゃ手が回らない。信頼できる右腕がほしい</p>
+      </div>
+    </div>
+    <div class="pain-arrow">
+      <p>全部、加藤舞に任せてください</p>
+      <div class="pain-arrow-icon">↓</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <span class="section-badge fade-in">Services</span>
+  <h2 class="section-title fade-in">私にできること</h2>
+  <p class="section-desc fade-in">
+    ホテル・ウエディング・地域活性化・フリーランス。<br />
+    バラバラに見えるキャリアが、今ここで全部つながっています。
+  </p>
+  <div class="services-grid">
+    <div class="service-card fade-in">
+      <div class="service-icon-wrap">📱</div>
+      <div class="service-name">SNS運用代行（Instagram）</div>
+      <p class="service-desc-text">企画・撮影・編集・投稿・分析まで完全おまかせ。採用・ウエディング・女性起業家など様々なジャンルでの運用経験あり。</p>
+      <div class="service-tags">
+        <span class="stag">企画</span><span class="stag">撮影</span><span class="stag">編集</span><span class="stag">分析</span>
+      </div>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon-wrap">📷</div>
+      <div class="service-name">カメラマン（全国撮影対応）</div>
+      <p class="service-desc-text">Sony α7IV + 28-75mmレンズで、人物・商品・イベントなど幅広く対応。全国どこでも撮影に伺います。</p>
+      <div class="service-tags">
+        <span class="stag">人物撮影</span><span class="stag">商品撮影</span><span class="stag">イベント撮影</span><span class="stag">全国対応</span>
+      </div>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon-wrap">🎬</div>
+      <div class="service-name">動画制作（採用・広告・PR）</div>
+      <p class="service-desc-text">求人動画・広告動画・企業PRまで幅広く対応。大手から中小企業まで、短尺縦型動画制作も得意。</p>
+      <div class="service-tags">
+        <span class="stag">Premiere Pro</span><span class="stag">After Effects</span><span class="stag">採用動画</span>
+      </div>
+    </div>
+    <div class="service-card navy fade-in">
+      <div class="service-icon-wrap">🎪</div>
+      <div class="service-name">イベント企画・プロデュース</div>
+      <p class="service-desc-text">コンセプト設計から当日運営まで一貫対応。</p>
+    </div>
+    <div class="service-card navy fade-in">
+      <div class="service-icon-wrap">📣</div>
+      <div class="service-name">広報・マーケティング支援</div>
+      <p class="service-desc-text">プレスリリース・媒体掲載・HP運用・Web広告まで。認知度ゼロの施設を1年で来場者目標1.5倍に伸ばした実績。</p>
+      <div class="service-tags">
+        <span class="stag">PR</span><span class="stag">メディア対応</span><span class="stag">Web運用</span>
+      </div>
+    </div>
+    <div class="service-card navy fade-in">
+      <div class="service-icon-wrap">💬</div>
+      <div class="service-name">社長の右腕・なんでも相談</div>
+      <p class="service-desc-text">「これ誰に頼めばいいかわからない」をまるごと受け止めます。まずは気軽に相談してください。</p>
+      <div class="service-tags">
+        <span class="stag">伴走支援</span><span class="stag">なんでも</span><span class="stag">まずは相談</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section id="works">
+  <div class="works-inner">
+    <span class="section-badge fade-in">Works</span>
+    <h2 class="section-title fade-in">実績</h2>
+    <p class="section-desc fade-in" style="margin-bottom:2rem;">「やってみた結果」をそのままお見せします。</p>
+
+    <!-- SNS運用 -->
+    <p class="works-section-label fade-in">SNS運用</p>
+    <div class="works-featured fade-in">
+      <div class="works-featured-img">
+        <img src="images/20230630_288.jpg" alt="fan's パーソナルジム" />
+      </div>
+      <div class="works-featured-content">
+        <span class="works-cat">Instagram 運用</span>
+        <div class="works-client">パーソナルトレーニングジム fan's 様</div>
+        <div class="works-industry">千葉県流山市</div>
+        <div class="works-metrics">
+          <div class="metric">
+            <span class="metric-val">1万</span>
+            <span class="metric-lbl">約半年でフォロワー達成</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val">140万</span>
+            <span class="metric-lbl">リール最大再生数</span>
+          </div>
+        </div>
+        <p class="works-desc">
+          集客に困っていた状態からアカウント立ち上げを丸受け。リールは平均2万再生・最大140万回再生を達成し、テレビ番組「女が吠える夜」掲載・Instagram経由の来店にもつながりました。
+        </p>
+        <div class="service-tags" style="margin-top:0;">
+          <span class="stag">企画</span><span class="stag">撮影</span><span class="stag">モデル手配</span>
+          <span class="stag">制作</span><span class="stag">分析</span>
+        </div>
+      </div>
+    </div>
+
+    <p style="font-size:0.8rem; color:var(--gray); margin-bottom:0.8rem;" class="fade-in">その他 運用中アカウント</p>
+    <div class="sns-sub fade-in">
+      <div class="sns-sub-item"><span class="ico">💼</span>採用アカウント</div>
+      <div class="sns-sub-item"><span class="ico">💒</span>ウエディングアカウント</div>
+      <div class="sns-sub-item"><span class="ico">💄</span>コスメブランド</div>
+      <div class="sns-sub-item"><span class="ico">👩‍💼</span>女性起業家</div>
+    </div>
+
+    <!-- SNSフィードデザイン カルーセル -->
+    <p class="works-section-label fade-in" style="margin-top:3rem;">SNSフィードデザイン</p>
+
+    <!-- コスメ -->
+    <div class="carousel-block fade-in">
+      <div class="carousel-header">
+        <div>
+          <div class="carousel-title">コスメブランド Instagram運用</div>
+          <div class="carousel-sub">フィードデザイン・世界観設計</div>
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-btn prev" onclick="slide('cosme',-1)">&#8592;</button>
+          <button class="carousel-btn next" onclick="slide('cosme',1)">&#8594;</button>
+        </div>
+      </div>
+      <div class="carousel-wrap" id="cosme-wrap">
+        <div class="carousel-track" id="cosme-track">
+          <img src="images/cosme/1.png" alt="コスメInstagram1" />
+          <img src="images/cosme/2.png" alt="コスメInstagram2" />
+          <img src="images/cosme/3.png" alt="コスメInstagram3" />
+          <img src="images/cosme/4.png" alt="コスメInstagram4" />
+          <img src="images/cosme/5.png" alt="コスメInstagram5" />
+          <img src="images/cosme/6.png" alt="コスメInstagram6" />
+          <img src="images/cosme/7.png" alt="コスメInstagram7" />
+          <img src="images/cosme/8.png" alt="コスメInstagram8" />
+          <img src="images/cosme/9.png" alt="コスメInstagram9" />
+          <img src="images/cosme/10.png" alt="コスメInstagram10" />
+          <img src="images/cosme/11.png" alt="コスメInstagram11" />
+          <img src="images/cosme/12.png" alt="コスメInstagram12" />
+          <img src="images/cosme/13.png" alt="コスメInstagram13" />
+          <img src="images/cosme/14.png" alt="コスメInstagram14" />
+        </div>
+      </div>
+      <div class="carousel-dots" id="cosme-dots"></div>
+    </div>
+
+    <!-- 結婚式場 -->
+    <div class="carousel-block fade-in">
+      <div class="carousel-header">
+        <div>
+          <div class="carousel-title">結婚式場 Instagram運用</div>
+          <div class="carousel-sub">フィードデザイン・世界観設計</div>
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-btn prev" onclick="slide('wedding',-1)">&#8592;</button>
+          <button class="carousel-btn next" onclick="slide('wedding',1)">&#8594;</button>
+        </div>
+      </div>
+      <div class="carousel-wrap" id="wedding-wrap">
+        <div class="carousel-track" id="wedding-track">
+          <img src="images/wedding/1.png" alt="結婚式場Instagram1" />
+          <img src="images/wedding/2.png" alt="結婚式場Instagram2" />
+          <img src="images/wedding/3.png" alt="結婚式場Instagram3" />
+          <img src="images/wedding/4.png" alt="結婚式場Instagram4" />
+          <img src="images/wedding/5.png" alt="結婚式場Instagram5" />
+          <img src="images/wedding/6.png" alt="結婚式場Instagram6" />
+          <img src="images/wedding/7.png" alt="結婚式場Instagram7" />
+        </div>
+      </div>
+      <div class="carousel-dots" id="wedding-dots"></div>
+    </div>
+
+    <!-- 動画制作 -->
+    <p class="works-section-label fade-in" style="margin-top:3rem;">動画制作</p>
+    <div class="works-grid">
+      <div class="work-card fade-in">
+        <a href="https://youtube.com/shorts/iWnHA92PKI4?feature=share" target="_blank" class="work-thumb">
+          <img src="images/original-thumb (3).png" alt="ヤマハ発動機" />
+          <span class="work-thumb-label">求人動画</span>
+          <div class="work-play">▶</div>
+        </a>
+        <div class="work-info">
+          <div class="work-client">ヤマハ発動機 様</div>
+          <div class="work-detail">採用向け企業PR動画制作。当日の撮影から完成後の動画活用方法まで、一貫してサポート。</div>
+        </div>
+      </div>
+      <div class="work-card fade-in">
+        <a href="https://youtube.com/shorts/QpauBPvy3xs?feature=share" target="_blank" class="work-thumb navy-bg">
+          <img src="images/original-thumb (2).png" alt="Panasonic" />
+          <span class="work-thumb-label">求人動画</span>
+          <div class="work-play">▶</div>
+        </a>
+        <div class="work-info">
+          <div class="work-client">Panasonic 様</div>
+          <div class="work-detail">採用向け企業PR動画制作。課題や訴求ポイントをヒアリングし、最適なテーマで制作。</div>
+        </div>
+      </div>
+      <div class="work-card fade-in">
+        <a href="https://www.youtube.com/shorts/FOaamLim8OM" target="_blank" class="work-thumb navy-bg">
+          <img src="images/diamond-lash.png" alt="Diamond Lash" />
+          <span class="work-thumb-label">商品動画</span>
+          <div class="work-play">▶</div>
+        </a>
+        <div class="work-info">
+          <div class="work-client">Diamond Lash 様</div>
+          <div class="work-detail">コスメブランド向けECサイト・HP用動画制作。商品の世界観を映像で表現。</div>
+        </div>
+      </div>
+      <div class="work-card fade-in">
+        <a href="https://youtube.com/shorts/-yfhEDJiz5Q?feature=share" target="_blank" class="work-thumb">
+          <img src="images/original-thumb.png" alt="Tokihana" />
+          <span class="work-thumb-label">広告動画</span>
+          <div class="work-play">▶</div>
+        </a>
+        <div class="work-info">
+          <div class="work-client">Tokihana 様</div>
+          <div class="work-detail">100本以上の広告動画を制作。SNSを活用した認知拡大をトータルでサポート。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAREER -->
+<section id="career">
+  <span class="section-badge fade-in">Career</span>
+  <h2 class="section-title fade-in">これまでの歩み</h2>
+  <p class="section-desc fade-in">バラバラに見えて、全部つながっている。</p>
+
+  <div class="timeline">
+    <div class="tl-item fade-in">
+      <div class="tl-period">2011 — 2014</div>
+      <div class="tl-title">リゾートトラスト株式会社（東証一部上場）</div>
+      <p class="tl-desc">ホテル・ゴルフフロントを経て、ウエディングプランナーへ。ブライダルフェアの総指揮・広告宣伝を担当し、新規成約率を部門内1位・業界トップ水準50%に。</p>
+      <div class="tl-tags">
+        <span class="tl-tag">接客・営業</span><span class="tl-tag">ブライダルフェア企画</span><span class="tl-tag">広告宣伝</span><span class="tl-tag">Web運用</span>
+      </div>
+    </div>
+    <div class="tl-item fade-in">
+      <div class="tl-period">2014 — 2020</div>
+      <div class="tl-title">株式会社オーティス｜まちなか交流センター ココトマ 館長</div>
+      <p class="tl-desc">北海道苫小牧市の公共施設を0から開業。施設管理・広報・人材マネジメント・イベント企画を全て担当。1年で来場者目標1.5倍、売上目標1.3倍を達成。</p>
+      <div class="tl-tags">
+        <span class="tl-tag">施設マネジメント</span><span class="tl-tag">人材管理</span><span class="tl-tag">広報PR</span><span class="tl-tag">イベント企画</span>
+      </div>
+    </div>
+    <div class="tl-item fade-in">
+      <div class="tl-period">2022 — 現在</div>
+      <div class="tl-title">フリーランス（SNS運用・動画制作）</div>
+      <p class="tl-desc">動画スクール「デジハク」を経て独立。現在は法人3社と業務契約中。SNS運用代行・広告動画・企業PR動画を中心に活動中。</p>
+      <div class="tl-tags">
+        <span class="tl-tag">SNS運用</span><span class="tl-tag">動画制作</span><span class="tl-tag">法人3社と契約中</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-photo fade-in">
+      <img src="images/S__17072132.jpg" alt="加藤舞" />
+    </div>
+    <div class="about-text">
+      <span class="section-badge">About</span>
+      <h2 class="section-title">人の想いを<br />カタチにするのが好き。</h2>
+      <p>
+        1988年生まれ、千葉県在住。<strong>「誰かのために燃える」</strong>タイプのフリーランスです。
+      </p>
+      <p>
+        ウエディングプランナー時代も、地域の交流センター館長時代も、フリーランスになった今も、変わらないのは「<strong>お客様の顔が見えると全力になれる</strong>」こと。
+      </p>
+      <p>
+        コミュニケーションを大切にして、まずはじっくり話を聞くのが得意です。「こんなことできる？」という相談から大歓迎です。
+      </p>
+      <div class="about-props">
+        <div class="prop-item">
+          <div class="prop-label">居住地</div>
+          <div class="prop-val">千葉県</div>
+        </div>
+        <div class="prop-item">
+          <div class="prop-label">活動エリア</div>
+          <div class="prop-val">全国対応可（リモート）</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <span class="contact-emoji fade-in">☕</span>
+  <h2 class="contact-title fade-in">まず、話しましょう。</h2>
+  <p class="contact-desc fade-in">
+    「こんなこと頼めるかな？」という小さな相談も大歓迎です。<br />
+    お気軽にメールからご連絡ください。
+  </p>
+  <div class="contact-card fade-in">
+    <div class="contact-mail-label">メールでお問い合わせ</div>
+    <a href="mailto:minawork0607@gmail.com" class="contact-mail">
+      ✉ minawork0607@gmail.com
+    </a>
+    <p class="contact-note">通常2〜3営業日以内にご返信します</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>Mai Kato</span> ／ 動画・SNS・イベント・なんでも相談<br />
+  © 2025 Mai Kato. All rights reserved.
+</footer>
+
+<script>
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+
+  // Carousel
+  const carousels = {};
+
+  function initCarousel(id, total) {
+    carousels[id] = { current: 0, total };
+    const dotsEl = document.getElementById(id + '-dots');
+    dotsEl.innerHTML = '';
+    const perView = window.innerWidth <= 768 ? 2 : 4;
+    const pages = Math.ceil(total / perView);
+    for (let i = 0; i < pages; i++) {
+      const d = document.createElement('button');
+      d.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+      d.onclick = () => goTo(id, i);
+      dotsEl.appendChild(d);
+    }
+  }
+
+  function slide(id, dir) {
+    const perView = window.innerWidth <= 768 ? 2 : 4;
+    const pages = Math.ceil(carousels[id].total / perView);
+    carousels[id].current = (carousels[id].current + dir + pages) % pages;
+    updateCarousel(id);
+  }
+
+  function goTo(id, page) {
+    carousels[id].current = page;
+    updateCarousel(id);
+  }
+
+  function updateCarousel(id) {
+    const perView = window.innerWidth <= 768 ? 2 : 4;
+    const track = document.getElementById(id + '-track');
+    const imgW = track.querySelector('img').offsetWidth;
+    const gap = 10;
+    const offset = carousels[id].current * perView * (imgW + gap);
+    track.style.transform = `translateX(-${offset}px)`;
+    document.querySelectorAll(`#${id}-dots .carousel-dot`).forEach((d, i) => {
+      d.classList.toggle('active', i === carousels[id].current);
+    });
+  }
+
+  window.addEventListener('load', () => {
+    initCarousel('cosme', 14);
+    initCarousel('wedding', 7);
+  });
+</script>
+</body>
+</html>
